@@ -42,6 +42,12 @@ namespace kernels
 		material_manager_t materials,
 		geometry_manager_t geometry,
 		util::random_generator<true>* curand_states);
+
+	template<typename particle_manager_t, typename material_manager_t, typename geometry_manager_t>
+	__global__ void quasi_elastic(particle_manager_t particles,
+		material_manager_t materials,
+		geometry_manager_t geometry,
+		util::random_generator<true>* curand_states);
 }
 
 template<typename scatter_list_t,
@@ -340,6 +346,9 @@ CPU void gpu_driver<scatter_list_t, intersect_t, geometry_manager_t>::events()
 	kernels::elastic<<<_num_blocks, _threads_per_block>>>(
 		_particles, _materials, _geometry, curand_states
 	);
+	kernels::quasi_elastic<<<_num_blocks, _threads_per_block>>>(
+		_particles, _materials, _geometry, curand_states
+	);
 	kernels::inelastic<<<_num_blocks, _threads_per_block>>>(
 		_particles, _materials, _geometry, curand_states
 	);
@@ -552,7 +561,7 @@ __global__ void kernels::elastic(particle_manager_t particles,
 		return;
 	const auto particle_idx = particles.get_particle_index(i);
 
-	// ignore all particles except those with an elastic event.
+	// ignore all particles except those with an elastic.
 	if (!particles.next_elastic(particle_idx))
 		return;
 
@@ -563,6 +572,32 @@ __global__ void kernels::elastic(particle_manager_t particles,
 	// TODO: event types hardcoded here
 	auto rng = curand_states[particle_idx];
 	materials[particles.get_material_index(particle_idx)].execute(2, particles, particle_idx, rng);
+	curand_states[particle_idx] = rng;
+}
+
+template<typename particle_manager_t, typename material_manager_t, typename geometry_manager_t>
+__global__ void kernels::quasi_elastic(particle_manager_t particles,
+	material_manager_t materials,
+	geometry_manager_t geometry,
+	util::random_generator<true>* curand_states)
+{
+	// Get particle index
+	const auto i = threadIdx.x+blockIdx.x*blockDim.x;
+	if(!particles.exists(i))
+		return;
+	const auto particle_idx = particles.get_particle_index(i);
+
+	// ignore all particles except those with an elastic.
+	if (!particles.next_quasi_elastic(particle_idx))
+		return;
+
+	// forget last intersected triangle. This event might cause us to scatter back into that triangle
+	// and we don't want to ignore that triangle if so.
+	particles.forget_last_triangle(particle_idx);
+
+	// TODO: event types hardcoded here
+	auto rng = curand_states[particle_idx];
+	materials[particles.get_material_index(particle_idx)].execute(3, particles, particle_idx, rng);
 	curand_states[particle_idx] = rng;
 }
 

@@ -42,6 +42,13 @@ public:
 	// Get current material
 	inline PHYSICS material_index_t get_material_index(particle_index_t i) const;
 	inline PHYSICS void set_material_index(particle_index_t particle_idx, material_index_t new_material_idx);
+	
+	// Empty functions we define but do not implement. Trajectory tracking only available for CPU version.
+	inline PHYSICS void update_edge_tag(particle_index_t){};
+	inline PHYSICS void update_scatter_counter(particle_index_t){};
+	
+	
+	
 	// Get last intersected triangle for a particle (or nullptr)
 	inline PHYSICS triangle const * get_last_triangle(particle_index_t i) const;
 	inline PHYSICS void forget_last_triangle(particle_index_t i);
@@ -49,6 +56,7 @@ public:
 	// Is next event elastic / inelastic / intersect?
 	inline PHYSICS bool next_elastic(particle_index_t i) const;
 	inline PHYSICS bool next_inelastic(particle_index_t i) const;
+	inline PHYSICS bool next_quasi_elastic(particle_index_t i) const;
 	inline PHYSICS bool next_intersect(particle_index_t i) const;
 	inline PHYSICS bool is_detected(particle_index_t i) const;
 	inline PHYSICS bool is_terminated(particle_index_t i) const;
@@ -95,6 +103,7 @@ private:
 		PENDING         = 0b0000,
 		INELASTIC_EVENT = 0b0100,
 		ELASTIC_EVENT   = 0b0001,
+		QUASI_ELASTIC_EVENT = 0b0101,
 		INTERSECT_EVENT = 0b0010,
 		NO_EVENT        = 0b0110,
 		DETECTED        = 0b1010,

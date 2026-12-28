@@ -324,6 +324,11 @@ PHYSICS bool gpu_particle_manager<material_manager_t>::next_inelastic(particle_i
 	return _status[i] == PENDING || _status[i] == INELASTIC_EVENT;
 }
 template<typename material_manager_t>
+PHYSICS bool gpu_particle_manager<material_manager_t>::next_quasi_elastic(particle_index_t i) const
+{
+	return _status[i] == PENDING || _status[i] == QUASI_ELASTIC_EVENT;
+}
+template<typename material_manager_t>
 PHYSICS bool gpu_particle_manager<material_manager_t>::next_intersect(particle_index_t i) const
 {
 	return _status[i] == INTERSECT_EVENT;
@@ -399,6 +404,9 @@ PHYSICS void gpu_particle_manager<material_manager_t>::set_scatter_event(
 		break;
 	case 2:
 		_status[i] = ELASTIC_EVENT;
+		break;
+	case 3:
+		_status[i] = QUASI_ELASTIC_EVENT;
 		break;
 	default:
 		_status[i] = NO_EVENT;

@@ -1,5 +1,10 @@
 nebula changelog
 
+1.1.2 (2026-12-28)
+  - Fixed several bugs that stopped GPU compilation due to implementation of trajectories and SE version. These two features are still only available on CPU, however.
+  - Fixed a bug where the SE version only counted some inelastic events as scattering events.
+  - Fixed incompatibilities between separated scattering channel implementation and GPU version.
+
 1.1.1 (2026-09-01)
   - Fixed bug in trajectories version (nebula_cpu_traj): All inelastic and quasi elastic events are now outputted correctly.
   - Changed crossover energy to 15 eV instead of 100 eV.

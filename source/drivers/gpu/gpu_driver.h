@@ -29,9 +29,10 @@ template<typename scatter_list_t,
 class gpu_driver
 {
 public:
-	static_assert(scatter_list_t::size() == 2,
+	static_assert(scatter_list_t::size() == 3,
 		"GPU driver must have two scattering mechanisms");
-	static_assert(scatter_list_t::template type_at_index<1>::may_create_se == false,
+	static_assert(scatter_list_t::template type_at_index<1>::may_create_se == false &&
+		scatter_list_t::template type_at_index<2>::may_create_se == false,
 		"Only the first scattering mechanism may create secondaries in GPU code");
 
 	using material_t = material<scatter_list_t>;

@@ -76,7 +76,6 @@ public:
 		typename particle_manager::particle_index_t particle_idx,
 		util::random_generator<gpu_flag>& rng) const
 	{
-		std::mutex cerr_mutex;
 		// Retrieve current particle from global memory
 		auto this_particle = particle_mgr[particle_idx];
 
@@ -106,6 +105,9 @@ public:
 
 		// Normalise direction
 		normalise(this_particle.dir);
+
+		// Update the counter for scattering events
+		particle_mgr.update_scatter_counter(particle_idx);
 
 		// No inner-shell binding energy: Fermi sea excitation
 		if (binding <= 0)
@@ -151,10 +153,6 @@ public:
 				// Update primary as well as edge tag
 				particle_mgr[particle_idx] = this_particle;
 				particle_mgr.update_edge_tag(particle_idx);
-				
-				// Update the counter for scattering events
-				particle_mgr.update_scatter_counter(particle_idx);
-
 
 				// Create secondary
 				if (generate_secondary)
