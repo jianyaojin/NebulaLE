@@ -46,12 +46,12 @@ int main(int argc, char** argv)
 	p.add_option("energy-threshold", "Lowest energy to simulate", 0);
 	p.add_option("seed", "Random seed", 0x78c7e39b);
 	p.add_option("detect-filename", "Filename for detected electrons", "detected.bin");
-	p.add_option("deposit-filename", "Filename for energy deposits", "stdout");
+	p.add_option("events-filename", "Filename for trajectory node events", "stdout");
 	p.parse(argc, argv);
 	const real energy_threshold = p.get_flag<real>("energy-threshold");
 	const unsigned int seed = p.get_flag<unsigned int>("seed");
 	const std::string detect_filename = p.get_flag<std::string>("detect-filename");
-	const std::string deposit_filename = p.get_flag<std::string>("deposit-filename");
+	const std::string events_filename = p.get_flag<std::string>("events-filename");
 
 
 	// Setup time logging
@@ -159,10 +159,10 @@ int main(int argc, char** argv)
 
 	// Prepare output file
 	output_stream detect_out(detect_filename);
-	output_stream deposit_out(deposit_filename);
+	output_stream events_out(events_filename);
 
 	// Simulation loop
-	auto sim_loop = [&pool, &detect_out, &deposit_out, &pixels,
+	auto sim_loop = [&pool, &detect_out, &events_out, &pixels,
 			&geometry, &inter, &materials, energy_threshold](uint32_t seed)
 	{
 		driver d(
@@ -170,7 +170,7 @@ int main(int argc, char** argv)
 			energy_threshold, materials.get_max_energy(), seed);
 		output_buffer detect_buff(detect_out,
 			1024*(7*sizeof(float) + 2*sizeof(int)));
-		output_buffer deposit_buff(deposit_out,
+		output_buffer events_buff(events_out,
 			1024*1024*(5*sizeof(float) + 4*sizeof(int)));
 
 		for (;;)
@@ -186,13 +186,13 @@ int main(int argc, char** argv)
 				std::get<1>(work_data),  // tag*
 				std::get<2>(work_data)); // number
 
-			// Simulate a little, output deposition data
-			d.simulate_to_end([&deposit_buff, &pixels](particle const & before, particle const & after, uint32_t tag, int const parent_edge, int const child_edge_one, int const child_edge_two)
+			// Simulate a little, output events data
+			d.simulate_to_end([&events_buff, &pixels](particle const & before, particle const & after, uint32_t tag, int const parent_edge, int const child_edge_one, int const child_edge_two)
 			{
-				deposit_buff.add(std::array<float, 5>{
+				events_buff.add(std::array<float, 5>{
 					after.pos.x, after.pos.y, after.pos.z,
 					before.kin_energy, before.kin_energy - after.kin_energy});
-				deposit_buff.add(std::array<int, 4>{
+				events_buff.add(std::array<int, 4>{
 					static_cast<int>(tag), parent_edge, child_edge_one, child_edge_two});
 			});
 
@@ -208,7 +208,7 @@ int main(int argc, char** argv)
 		}
 
 		detect_buff.flush();
-		deposit_buff.flush();
+		events_buff.flush();
 	};
 
 	// Simulation

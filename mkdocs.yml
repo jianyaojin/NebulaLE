@@ -1,53 +1,46 @@
-site_name: NebulaLE Documentation
-
-repo_url: https://github.com/USERNAME/REPOSITORY
-repo_name: jianyaojin/NebulaLE
-
-theme:
-  name: material
-  palette:
-    - scheme: default
-      toggle:
-        icon: material/weather-night
-        name: Switch to dark mode
-
-    - scheme: slate
-      toggle:
-        icon: material/weather-sunny
-        name: Switch to light mode
-
-  features:
-    - navigation.sections
-    - navigation.top
-    - search.highlight
-    - content.code.copy
-
+site_name: Nebula documentation
+theme: mkdocs
 nav:
-  - Home: index.md
-  - Usage: usage.md
-  - Known Bugs: known_bugs.md
-  - Release Notes:
-    - NebulaLE:
-        - v1.0.3 (Base): release-notes/nebulale/v1.0.3.md
-        - v1.1.0: release-notes/nebulale/v1.1.0.md
-        - v1.1.1: release-notes/nebulale/v1.1.1.md
-
-    - cstoolLE:
-        - v1.0.7 (Base): release-notes/cstoolle/v1.0.7.md
-        - v1.1.0: release-notes/cstoolle/v1.1.0.md
-        - v1.1.1: release-notes/cstoolle/v1.1.1.md
-
+- Home: index.md
+- cstool:
+  - Installation: cstool-install.md
+  - Running: cstool-run.md
+  - Parameter file format: cstool-format-yaml.md
+  - Optical data file format: cstool-format-elf.md
+- Nebula:
+  - Installation: nebula-install.md
+  - Running: nebula-run.md
+  - Geometry file format: nebula-format-tri.md
+  - Electron file format: nebula-format-pri.md
+- Tutorials:
+  - REELS: tutorial-reels.md
+  - SEM image: tutorial-sem.md
+- Release Notes:
+  - Nebula:
+    - v1.1.1: release-notes/nebula/v1.1.1.md
+    - v1.1.0: release-notes/nebula/v1.1.0.md
+    - v1.0.3 (Base): release-notes/nebula/v1.0.3.md
+  - cstool:
+    - v1.1.1: release-notes/cstool/v1.1.1.md
+    - v1.1.0: release-notes/cstool/v1.1.0.md
+    - v1.0.7 (Base): release-notes/cstool/v1.0.7.md
+- Known Issues: known_issues.md
+- About: about.md
+plugins:
+- search
 markdown_extensions:
-  - pymdownx.arithmatex:
-      generic: true
-      
+- fenced_code
+- tables
+- attr_list
 extra_javascript:
-  - javascripts/mathjax.js
-  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+  - js/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js
+hooks:
+  - releases.py
 
 # Update checklist:
-# 1) Changes made to files and committed
-# 2) Add short concise user-facing description of changes to changelog
+# 1) Changes made to files, committed and pushed to master.
+# 2) Add short concise user-facing description of changes to changelog file (CHANGES)
 # 3) Explain changes in further detail in release notes. Here we should be able to trace each update from the first update to the most recent, and 
 # why each step was made.
-# 4) Update physics description and/or other relevant pages. Documentation should always contain the latest version.
+# 4) Update physics description and/or other relevant pages. New releases should always contain documentation.
