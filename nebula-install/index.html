@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Installation - Nebula documentation</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Nebula documentation</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Home</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">cstool</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../cstool-install/" class="dropdown-item">Installation</a>
+</li>
+                                    
+<li>
+    <a href="../cstool-run/" class="dropdown-item">Running</a>
+</li>
+                                    
+<li>
+    <a href="../cstool-format-yaml/" class="dropdown-item">Parameter file format</a>
+</li>
+                                    
+<li>
+    <a href="../cstool-format-elf/" class="dropdown-item">Optical data file format</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Nebula</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">Installation</a>
+</li>
+                                    
+<li>
+    <a href="../nebula-run/" class="dropdown-item">Running</a>
+</li>
+                                    
+<li>
+    <a href="../nebula-format-tri/" class="dropdown-item">Geometry file format</a>
+</li>
+                                    
+<li>
+    <a href="../nebula-format-pri/" class="dropdown-item">Electron file format</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Tutorials</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../tutorial-reels/" class="dropdown-item">REELS</a>
+</li>
+                                    
+<li>
+    <a href="../tutorial-sem/" class="dropdown-item">SEM image</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Release Notes</a>
+                                <ul class="dropdown-menu">
+                                    
+  <li class="dropdown-submenu">
+    <a href="#" class="dropdown-item">Nebula</a>
+    <ul class="dropdown-menu">
+            
+<li>
+    <a href="../release-notes/nebula/v1.1.1/" class="dropdown-item">v1.1.1</a>
+</li>
+            
+<li>
+    <a href="../release-notes/nebula/v1.1.0/" class="dropdown-item">v1.1.0</a>
+</li>
+            
+<li>
+    <a href="../release-notes/nebula/v1.0.3/" class="dropdown-item">v1.0.3 (Base)</a>
+</li>
+    </ul>
+  </li>
+                                    
+  <li class="dropdown-submenu">
+    <a href="#" class="dropdown-item">cstool</a>
+    <ul class="dropdown-menu">
+            
+<li>
+    <a href="../release-notes/cstool/v1.1.1/" class="dropdown-item">v1.1.1</a>
+</li>
+            
+<li>
+    <a href="../release-notes/cstool/v1.1.0/" class="dropdown-item">v1.1.0</a>
+</li>
+            
+<li>
+    <a href="../release-notes/cstool/v1.0.7/" class="dropdown-item">v1.0.7 (Base)</a>
+</li>
+    </ul>
+  </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../known_issues/" class="nav-link">Known Issues</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../about/" class="nav-link">About</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../cstool-format-elf/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../nebula-run/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#installing-nebula" class="nav-link">Installing Nebula</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#requirements" class="nav-link">Requirements</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#getting-nebula" class="nav-link">Getting Nebula</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#compiling-nebula" class="nav-link">Compiling Nebula</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#making-nebula-available" class="nav-link">Making Nebula available</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="installing-nebula">Installing Nebula</h1>
+<h2 id="requirements">Requirements</h2>
+<p>Nebula needs the following software to be available:</p>
+<ul>
+<li>cmake 3.18 or greater</li>
+<li>hdf5 1.8.13 or greater, including the high-level libraries</li>
+<li>Optionally: CUDA 9.2 or greater (to run on GPUs)</li>
+<li>A C++14-compliant compiler, such as gcc 5 or later</li>
+</ul>
+<h2 id="getting-nebula">Getting Nebula</h2>
+<p>Via the command line with <code>git</code> installed:</p>
+<pre><code class="language-sh">git clone https://github.com/nebula-simulator/nebula
+</code></pre>
+<p>Alternatively, via a web browser without <code>git</code> installed, you can download the
+<a href="https://github.com/nebula-simulator/nebula/archive/master.zip">zip file</a> from
+github.</p>
+<h2 id="compiling-nebula">Compiling Nebula</h2>
+<p>Start your terminal and go to the folder in which you placed Nebula (at the same
+level as the and <code>source</code> folders). We're going to compile the simulator in a
+new folder called <code>build</code>:</p>
+<pre><code class="language-sh">mkdir build
+cd build
+cmake ..
+make
+</code></pre>
+<p>This will make a new folder called <code>build</code> in which all temporary build files
+are written. The final executables are located in <code>build/bin</code>.</p>
+<p>The cmake step will attempt to locate the HDF5 libraries and a CUDA compiler.
+If it complains that the HDF5 library cannot be found, you can provide a
+location by passing <code>-DHDF5_ROOT=&lt;xxx&gt;</code> to the <code>cmake</code> command. If a CUDA
+compiler is not found, the build step will not build a GPU version of the
+simulator.</p>
+<p>If you are running CUDA version 10 or earlier, you probably need to install the
+cub library from nvidia. It comes included with CUDA 11 and later. You can
+download it <a href="https://github.com/NVIDIA/cub">here</a>. Then, instead of running
+<code>cmake ..</code> as above, you should run</p>
+<pre><code class="language-sh">cmake -DCMAKE_CUDA_STANDARD_INCLUDE_DIRECTORIES=/path/to/cub ..
+</code></pre>
+<p>where the <code>/path/to/cub</code> folder is the top-level folder of cub, that is, the one
+with the readme file in it.</p>
+<h2 id="making-nebula-available">Making Nebula available</h2>
+<p>In order to make Nebula available as a command, you need to add it to your PATH
+environment variable. To do this, add the following line to your <code>~/.bashrc</code>
+file:</p>
+<pre><code class="language-sh">export PATH=$PATH:/path/to/nebula/build/bin
+</code></pre>
+<p>Alternatively, you can perform that command manually every time you start a new
+terminal session.</p>
+<p>You can find <code>/path/to/nebula/</code> by typing <code>pwd</code> when you are in the Nebula
+folder.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../js/mathjax.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

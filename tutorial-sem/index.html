@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>SEM image - Nebula documentation</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Nebula documentation</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Home</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">cstool</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../cstool-install/" class="dropdown-item">Installation</a>
+</li>
+                                    
+<li>
+    <a href="../cstool-run/" class="dropdown-item">Running</a>
+</li>
+                                    
+<li>
+    <a href="../cstool-format-yaml/" class="dropdown-item">Parameter file format</a>
+</li>
+                                    
+<li>
+    <a href="../cstool-format-elf/" class="dropdown-item">Optical data file format</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Nebula</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../nebula-install/" class="dropdown-item">Installation</a>
+</li>
+                                    
+<li>
+    <a href="../nebula-run/" class="dropdown-item">Running</a>
+</li>
+                                    
+<li>
+    <a href="../nebula-format-tri/" class="dropdown-item">Geometry file format</a>
+</li>
+                                    
+<li>
+    <a href="../nebula-format-pri/" class="dropdown-item">Electron file format</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Tutorials</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../tutorial-reels/" class="dropdown-item">REELS</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">SEM image</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Release Notes</a>
+                                <ul class="dropdown-menu">
+                                    
+  <li class="dropdown-submenu">
+    <a href="#" class="dropdown-item">Nebula</a>
+    <ul class="dropdown-menu">
+            
+<li>
+    <a href="../release-notes/nebula/v1.1.1/" class="dropdown-item">v1.1.1</a>
+</li>
+            
+<li>
+    <a href="../release-notes/nebula/v1.1.0/" class="dropdown-item">v1.1.0</a>
+</li>
+            
+<li>
+    <a href="../release-notes/nebula/v1.0.3/" class="dropdown-item">v1.0.3 (Base)</a>
+</li>
+    </ul>
+  </li>
+                                    
+  <li class="dropdown-submenu">
+    <a href="#" class="dropdown-item">cstool</a>
+    <ul class="dropdown-menu">
+            
+<li>
+    <a href="../release-notes/cstool/v1.1.1/" class="dropdown-item">v1.1.1</a>
+</li>
+            
+<li>
+    <a href="../release-notes/cstool/v1.1.0/" class="dropdown-item">v1.1.0</a>
+</li>
+            
+<li>
+    <a href="../release-notes/cstool/v1.0.7/" class="dropdown-item">v1.0.7 (Base)</a>
+</li>
+    </ul>
+  </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../known_issues/" class="nav-link">Known Issues</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../about/" class="nav-link">About</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../tutorial-reels/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../release-notes/nebula/v1.1.1/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#sem-image-tutorial" class="nav-link">SEM image tutorial</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#introduction" class="nav-link">Introduction</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#input-geometry" class="nav-link">Input geometry</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#input-electrons" class="nav-link">Input electrons</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#running-the-simulator" class="nav-link">Running the simulator</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#analyzing-the-output" class="nav-link">Analyzing the output</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="sem-image-tutorial">SEM image tutorial</h1>
+<p>Before you begin this tutorial, make sure you have followed these steps:</p>
+<ul>
+<li><a href="../cstool-install/">Install cstool</a></li>
+<li><a href="../cstool-run/">Run cstool</a> for two materials: silicon and pmma</li>
+<li><a href="../nebula-install/">Install nebula</a></li>
+</ul>
+<p>We also recommend to follow the <a href="../tutorial-reels/">REELS tutorial</a> first,
+because this one will be more complicated.</p>
+<h2 id="introduction">Introduction</h2>
+<p>In this second tutorial, we will simulate a Scanning Electron Microscope (SEM)
+image. To keep things simple, the geometry we will be looking at is a single
+PMMA line on top of a silicon substrate. This is a common situation in
+lithography: the PMMA represents a developed line of photoresist on top of a
+silicon substrate. We are interested in a secondary electron (SE) image of this
+geometry.</p>
+<p><img alt="Sketch of the setup" class="d-block mx-auto img-fluid" src="../img/sem.svg" /></p>
+<h2 id="input-geometry">Input geometry</h2>
+<p>A <a href="../data/tutorial/sem.tri">triangle file</a> can be downloaded here. Open it in a
+text editor and take a look: it is more complicated than the geometry for the
+REELS tutorial.</p>
+<p>The first six triangles represent the substrate. All are at z = 0. The first
+pair of triangles is an interface between material 0 (substrate) and -123
+(vacuum) for x &lt; 20 nm. The second pair of triangles is between materials 0
+(substrate) and 1 (resist); the x coordinates run from -20 nm to +20 nm. The
+last pair of triangles is again a substrate-vacuum interface for x &gt; 20 nm.</p>
+<p>The three following pairs of triangles represent the three sides of the line:
+first at x = -20 nm, then at z = 30 nm, and finally at x = + 20 nm. All of these
+have material 1 (resist) on one side and -123 (vacuum) on the other.</p>
+<p>All this is wrapped in a similar box as in the REELS tutorial: a detector above
+(at z = 40 nm this time, because it must be above the line), mirrors on the
+sides, and a terminator deep down in the substrate.</p>
+<p>This time, though, the detector has material index -125 instead of -126.
+Material -126 detects all electrons, but material -125 detects only the
+low-energy (&lt; 50 eV) electrons. These "secondary electrons" (SEs) contain
+information about the shape of the sample. High-energy &gt; 50 eV "backscattered
+electrons" (BSEs) do not contain much shape information, but are more sensitive
+to material composition instead. Right now, we are interested in SEs. If a BSE
+hits a detector of material -125, it passes through. In our geometry, that means
+it leaves the simulation box and is taken out of the simulation. An alternative
+approach to using material -125 is to use material -126, and apply an energy
+filter in post-processing. That's fine of course, but this approach means that
+the output files from the simulator will be a bit smaller.</p>
+<h2 id="input-electrons">Input electrons</h2>
+<p>We will launch 500 eV primary electrons from z = 35 nm, nicely between the top
+of the line (at z = 30) and the detectors (at z = 40 nm). We are now interested
+in a SEM image, so the electrons will start on a grid in the xy plane. To mimic
+a real SEM even more accurately, the number of electrons per pixel will be
+variable (assuming Poissonian statistics) and the beam spot will be Gaussian,
+with σ = 1 nm.</p>
+<p>A python script to generate such a primary electron file can be downloaded
+<a href="../data/tutorial/sem-pri.py">here</a>. The relevant part of the script looks like this:</p>
+<pre><code class="language-python"># Parameters
+z = 35                            # starting z
+xpx = np.linspace(-50, 50, 101)   # x pixels: between -50nm and +50nm, in steps of 1nm
+ypx = np.linspace(-100, 100, 201) # y pixels: between -100nm and +100nm, in steps of 1nm
+energy = 500                      # Beam energy, in eV
+epx = 100                         # Number of electrons per pixel
+sigma = 1                         # Standard deviation of Gaussian beam spot size
+poisson = True                    # Whether to use Poisson shotnoise
+
+# Open file
+with open('sem.pri', 'wb') as file:
+    # Iterate over pixels
+    for i, xmid in enumerate(xpx):
+        for j, ymid in enumerate(ypx):
+            # Number of electrons in this specific pixel
+            N_elec = np.random.poisson(epx) if poisson else epx
+
+            # Allocate numpy buffer
+            buffer = np.empty(N_elec, dtype=electron_dtype)
+
+            # Fill with data
+            buffer['x'] = np.random.normal(xmid, sigma, N_elec)
+            buffer['y'] = np.random.normal(ymid, sigma, N_elec)
+            buffer['z'] = z
+            buffer['dx'] = 0
+            buffer['dy'] = 0
+            buffer['dz'] = -1
+            buffer['E'] = energy
+            buffer['px'] = i
+            buffer['py'] = j
+
+            # Write buffer to file
+            buffer.tofile(file)
+</code></pre>
+<p>As <a href="../tutorial-reels/">before</a>, the first set of lines defines a few parameters.
+<code>xpx</code> and <code>ypx</code> are a list of pixel coordinates, in nm: the function
+<code>np.linspace(start, stop, num)</code> generates an array of <code>num</code> evenly-spaced
+numbers between <code>start</code> and <code>stop</code>.</p>
+<p>After opening the output file, there is a nested for-loop over the pixels in the
+image. <code>enumerate()</code> means that you get both the index of the value in an array,
+here <code>i</code> and <code>j</code>; as well as the actual value (<code>xmid</code> and <code>ymid</code>). We will need
+the indices for the pixel indices, and the actual values for the real beam
+positions in nanometers.</p>
+<p>We then determine the number of electrons that will land at this specific pixel.
+If the <code>poisson</code> parameter was true, this is a random number; otherwise we use
+the target value. We then allocate a buffer of exactly the number of electrons
+we want to send into this pixel.</p>
+<p>The buffer can then be filled. The x and y coordinates of the electrons are
+random, normally distributed around xmid and ymid as discussed above. The
+function <code>np.randon.normal(mu, sigma, size)</code> generates an array of random
+numbers of length <code>size</code>. So, in these two lines, we set <code>buffer['x']</code> and
+<code>buffer['y']</code> to an array of values with the same length as the buffer itself.
+The other parameters are set to scalars, which means to fill the entire buffer
+with the same value.</p>
+<p>In the last line, we write the buffer to file and the loop continues with the
+next pixel.</p>
+<h2 id="running-the-simulator">Running the simulator</h2>
+<p>We will now generate the primary electrons and run the simulator:</p>
+<pre><code class="language-sh">python sem-pri.py
+nebula_gpu sem.tri sem.pri silicon.mat pmma.mat &gt; output.det
+</code></pre>
+<p>If you do not have the GPU version, replace <code>nebula_gpu</code> by <code>nebula_cpu_mt</code> for
+a CPU-only simulation.</p>
+<h2 id="analyzing-the-output">Analyzing the output</h2>
+<p>To analyze the output, download the <a href="../data/tutorial/sem-analysis.py">analysis script</a>.
+To make a SEM image, we need to count the number of detected electrons per pixel.
+We do this with numpy's <code>histogram2d()</code> function.</p>
+<p>You can run the script as follows:</p>
+<pre><code class="language-sh">python sem-analysis.py output.det
+</code></pre>
+<p>You should see the following SEM image:
+<img alt="Resulting SEM image" class="d-block mx-auto img-fluid" src="../img/sem-result.svg" /></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../js/mathjax.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
